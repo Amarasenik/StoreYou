@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoreYou — Магазин Material 3 приложений</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --md-sys-color-primary: #006a6a;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #9cf1f0;
+      --md-sys-color-on-primary-container: #002020;
+      --md-sys-color-secondary: #4a6363;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #cce8e7;
+      --md-sys-color-on-secondary-container: #051f1f;
+      --md-sys-color-background: #f4fbfa;
+      --md-sys-color-on-background: #161d1d;
+      --md-sys-color-surface: #f4fbfa;
+      --md-sys-color-surface-container-low: #eff5f4;
+      --md-sys-color-surface-container: #e9efee;
+      --md-sys-color-surface-container-high: #e3e9e8;
+      --md-sys-color-outline: #6f7979;
+      --md-sys-color-outline-variant: #bec9c8;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --radius-pill: 9999px;
+      --shadow-sm: 0 2px 10px rgba(0, 40, 40, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --md-sys-color-primary: #80d5d4;
+      --md-sys-color-on-primary: #003737;
+      --md-sys-color-primary-container: #004f4f;
+      --md-sys-color-on-primary-container: #9cf1f0;
+      --md-sys-color-secondary: #b0cccb;
+      --md-sys-color-on-secondary: #1b3534;
+      --md-sys-color-secondary-container: #324b4b;
+      --md-sys-color-on-secondary-container: #cce8e7;
+      --md-sys-color-background: #0e1514;
+      --md-sys-color-on-background: #dde4e3;
+      --md-sys-color-surface: #0e1514;
+      --md-sys-color-surface-container-low: #161d1d;
+      --md-sys-color-surface-container: #1a2121;
+      --md-sys-color-surface-container-high: #252b2b;
+      --md-sys-color-outline: #889392;
+      --md-sys-color-outline-variant: #3f4948;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-background);
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--md-sys-color-surface);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      padding: 12px 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-background);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--md-sys-color-surface-container-high);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 28px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 640px;
+      opacity: 0.9;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .btn-tonal {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--md-sys-color-on-background);
+      border: 1px solid var(--md-sys-color-outline);
+    }
+
+    /* Info Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--md-sys-color-secondary);
+    }
+
+    /* Section */
+    section {
+      margin-top: 32px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--md-sys-color-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    /* JSON Builder */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .builder-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-card {
+      background: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--md-sys-color-secondary);
+      padding-left: 4px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-background);
+      font-family: inherit;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .output-card {
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: sticky;
+      top: 78px;
+    }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .output-header span {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      background: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 14px;
+      max-height: 360px;
+    }
+
+    .output-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dm-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--md-sys-color-on-background);
+      color: var(--md-sys-color-background);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--md-sys-color-secondary);
+    }
+
+    footer a {
+      color: var(--md-sys-color-primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="brand-badge">SY</div>
+        <span>StoreYou</span>
+      </div>
+      <button class="icon-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <span class="pill-tag">Material 3 Expressive • Open Source</span>
+      <h1>StoreYou</h1>
+      <p>
+        Небольшой открытый проект — будущий магазин для приложений в стиле Material You и Material 3 Expressive (CalcYou, DiscordYou, TikTokYou и другие).
+        Этот сайт рассказывает о проекте и помогает разработчикам быстро собрать JSON-карточку для публикации.
+      </p>
+      <div class="hero-actions">
+        <a href="#builder" class="btn btn-primary">Конструктор apps.json</a>
+        <a href="https://github.com/Amarasenik/StoreYou" target="_blank" rel="noopener" class="btn btn-tonal">GitHub репозиторий</a>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="grid-3">
+      <div class="card">
+        <h3>Единый каталог</h3>
+        <p>Все данные хранятся в открытом <code>apps.json</code> прямо в репозитории — без закрытых баз и лишней магии.</p>
+      </div>
+      <div class="card">
+        <h3>Без лишнего веса</h3>
+        <p>Отдельно лежат иконки (<code>app-icons/</code>), скриншоты (<code>app-screenshots/</code>) и сборки (<code>app-files/</code>).</p>
+      </div>
+      <div class="card">
+        <h3>Статус проекта</h3>
+        <p>Клиент StoreYou сейчас в разработке. Как только выйдет первый билд, ссылка появится в релизах на GitHub.</p>
+      </div>
+    </div>
+
+    <!-- JSON Builder -->
+    <section id="builder">
+      <h2 class="section-title">Конструктор JSON для публикации</h2>
+      <p class="section-sub">
+        Заполни поля ниже — справа автоматически соберётся валидный объект для <code>apps.json</code>. Скопируй его и отправь мне в ЛС вместе с иконкой, скриншотами и APK.
+      </p>
+
+      <div class="builder-layout">
+        <form class="form-card" id="jsonForm" onsubmit="return false;">
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Название приложения *</label>
+              <input id="name" type="text" placeholder="Например: CalcYou" />
+            </div>
+            <div class="field">
+              <label for="ver">Версия *</label>
+              <input id="ver" type="text" placeholder="1.0" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="dev">Разработчик *</label>
+              <input id="dev" type="text" placeholder="amarasenik" />
+            </div>
+            <div class="field">
+              <label for="size">Размер файла</label>
+              <input id="size" type="text" placeholder="25mb" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pkgname">Package name *</label>
+            <input id="pkgname" type="text" placeholder="com.example.calcyou" />
+          </div>
+
+          <div class="field">
+            <label for="description">Описание</label>
+            <textarea id="description" placeholder="Коротко расскажи, что это за приложение и в чём фишка MD3..."></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="id">ID (можно оставить пустым)</label>
+              <input id="id" type="text" placeholder="auto" />
+            </div>
+            <div class="field">
+              <label for="slug">Папка / имя файлов (slug)</label>
+              <input id="slug" type="text" placeholder="calcyou" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="screenshots">Кол-во скриншотов (0–5)</label>
+            <input id="screenshots" type="number" min="0" max="5" value="2" />
+          </div>
+        </form>
+
+        <div class="output-card">
+          <div class="output-header">
+            <span>Готовый объект для apps.json</span>
+          </div>
+          <pre id="jsonOutput"></pre>
+          <div class="output-actions">
+            <button type="button" class="btn btn-primary" id="copyBtn">📋 Скопировать JSON</button>
+            <div class="dm-row">
+              <a class="btn btn-tonal" href="https://t.me/amarasenik" target="_blank" rel="noopener">TG: @amarasenik</a>
+              <a class="btn btn-outline" href="https://www.tiktok.com/@amara_senik0249" target="_blank" rel="noopener">TT: @amara_senik0249</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      StoreYou • By <a href="https://github.com/Amarasenik/StoreYou" target="_blank" rel="noopener">Amarasenik</a> • 2026
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">JSON скопирован!</div>
+
+  <script>
+    // Theme toggle
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('storeyou-theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+    themeToggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('storeyou-theme', next);
+      themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // JSON Builder
+    const fields = ['id', 'name', 'ver', 'dev', 'size', 'pkgname', 'description', 'slug', 'screenshots'];
+    const jsonOutput = document.getElementById('jsonOutput');
+
+    function toSlug(str) {
+      return (str || 'app')
+        .toLowerCase()
+        .replace(/[^a-z0-9а-яё]+/gi, '-')
+        .replace(/^-+|-+$/g, '') || 'app';
+    }
+
+    function updateJson() {
+      const id = document.getElementById('id').value.trim() || '1';
+      const name = document.getElementById('name').value.trim() || 'Название приложения';
+      const ver = document.getElementById('ver').value.trim() || '1.0';
+      const dev = document.getElementById('dev').value.trim() || 'developer';
+      const size = document.getElementById('size').value.trim() || '15mb';
+      const pkgname = document.getElementById('pkgname').value.trim() || 'com.example.app';
+      const description = document.getElementById('description').value.trim() || 'Описание приложения';
+      const rawSlug = document.getElementById('slug').value.trim();
+      const slug = rawSlug ? toSlug(rawSlug) : toSlug(name);
+
+      let scCount = parseInt(document.getElementById('screenshots').value, 10);
+      if (isNaN(scCount) || scCount < 0) scCount = 0;
+      if (scCount > 5) scCount = 5;
+
+      const screenshots = [];
+      for (let i = 1; i <= scCount; i++) {
+        screenshots.push(`app-screenshots/${slug}/${i}.png`);
+      }
+
+      const obj = {
+        id,
+        name,
+        icon: `app-icons/${slug}.png`,
+        ver,
+        dev,
+        description,
+        screenshots,
+        download: `app-files/${slug}-${ver}.apk`,
+        size,
+        pkgname
+      };
+
+      jsonOutput.textContent = JSON.stringify(obj, null, 2);
+    }
+
+    fields.forEach(id => {
+      document.getElementById(id).addEventListener('input', updateJson);
+    });
+
+    updateJson();
+
+    // Copy button + toast
+    const copyBtn = document.getElementById('copyBtn');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(jsonOutput.textContent);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = jsonOutput.textContent;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    });
+  </script>
+</body>
+</html>
