@@ -1,1 +1,16 @@
-[]
+[
+  {
+  "id": "1",
+  "name": "ErrorApk",
+  "icon": "app-icons/errorapk.png",
+  "ver": "1.2",
+  "dev": "Amarasenik",
+  "description": "Данное приложение показывает ошибку при установке Apk-файлов, вместо сухого \"Приложение не установленно\".",
+  "screenshots": [
+    "app-screenshots/errorapk/1.png"
+  ],
+  "download": "app-files/errorapk-1.2.apk",
+  "size": "5,2mb",
+  "pkgname": "com.amarasenik.errorapk"
+  }
+]
