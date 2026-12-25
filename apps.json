@@ -7,7 +7,7 @@
   "dev": "Amarasenik",
   "description": "Данное приложение показывает ошибку при установке Apk-файлов, вместо сухого \"Приложение не установленно\".",
   "screenshots": [
-    "app-screenshots/errorapk/1.png"
+    "app-screenshots/errorapk/1.jpg"
   ],
   "download": "app-files/errorapk-1.2.apk",
   "size": "5,2mb",
